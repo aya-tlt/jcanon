@@ -79,3 +79,9 @@ func TestRunStdinToStdout(t *testing.T) {
 		t.Fatalf("got %q", stdout.String())
 	}
 }
+
+func TestParseArgsRejectsUnknownFlag(t *testing.T) {
+	if _, _, _, err := parseArgs([]string{"--bad"}); err == nil {
+		t.Fatal("expected error")
+	}
+}
